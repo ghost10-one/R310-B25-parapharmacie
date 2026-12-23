@@ -1,0 +1,20 @@
+services:
+  mysql-bdd:
+    image: mysql:8.4
+    container_name: r310b25
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MYSQL_DATABASE: parapharmacie
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./config/zz-securite.cnf:/etc/mysql/conf.d/zz-securite.cnf:ro
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_donnees.sql:/docker-entrypoint-initdb.d/02_donnees.sql:ro
+      - ./sql/04_vues.sql:/docker-entrypoint-initdb.d/04_vues.sql:ro
+
+volumes:
+  mysql_data:
