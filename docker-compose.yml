@@ -1,3 +1,9 @@
+
+# Docker Compose file for MySQL database
+# Path: R310-B25-parapharmacie/docker-compose.yml
+# This Docker Compose file defines a MySQL service for the parapharmacie project. It uses the official MySQL 8.4 image and sets up the database with initial schema and data.
+# Projet: R310-B25-parapharmacie
+# Concept: Docker Compose for MySQL database service by Abdou Aziz Mboup
 services:
   mysql-bdd:
     image: mysql:8.4
