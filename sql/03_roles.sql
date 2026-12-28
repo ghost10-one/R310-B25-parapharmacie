@@ -53,8 +53,10 @@ CREATE USER IF NOT EXISTS 'backup'@'localhost' IDENTIFIED BY '<MDP_BACKUP>';
 GRANT SELECT, SHOW VIEW, TRIGGER ON parapharmacie.* TO 'backup'@'localhost';
 
 -- 5. Compte enseignant (lecture seule, depuis le poste client)
-CREATE USER IF NOT EXISTS 'david'@'192.168.56.1' IDENTIFIED BY '<MDP_DAVID>'
-  WITH MAX_USER_CONNECTIONS 2 REQUIRE SSL;
+CREATE USER IF NOT EXISTS 'david'@'192.168.56.1'
+  IDENTIFIED BY '<MDP_DAVID>'
+  REQUIRE SSL
+  WITH MAX_USER_CONNECTIONS 2;
 GRANT SELECT ON parapharmacie.* TO 'david'@'192.168.56.1';
 
 FLUSH PRIVILEGES;
