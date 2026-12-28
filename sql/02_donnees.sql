@@ -224,4 +224,32 @@ INSERT INTO livraison (transporteur, numero_suivi, statut, date_expedition, date
   ('Mondial Relay', 'MR-2026-0006', 'livree', '2026-09-16', '2026-09-19', 6),
   ('Colissimo', 'COL-2026-0007', 'livree', '2026-09-21', '2026-09-23', 7),
   ('Chronopost', 'CHR-2026-0008', 'livree', '2026-09-26', '2026-09-27', 8),
-  ('Colissimo', 'COL-2026-0009', 'liv
+  ('Colissimo', 'COL-2026-0009', 'livree', '2026-10-02', '2026-10-04', 9),
+  ('Mondial Relay', 'MR-2026-0010', 'livree', '2026-10-05', '2026-10-08', 10),
+  ('Colissimo', 'COL-2026-0011', 'livree', '2026-10-10', '2026-10-12', 11),
+  ('Chronopost', 'CHR-2026-0012', 'livree', '2026-10-15', '2026-10-16', 12),
+  ('Colissimo', 'COL-2026-0013', 'livree', '2026-10-19', '2026-10-21', 13),
+  ('Mondial Relay', 'MR-2026-0014', 'livree', '2026-10-23', '2026-10-26', 14),
+  ('Colissimo', 'COL-2026-0015', 'livree', '2026-10-29', '2026-11-01', 15),
+  ('Chronopost', 'CHR-2026-0016', 'livree', '2026-11-03', '2026-11-04', 16),
+  ('Colissimo', 'COL-2026-0017', 'livree', '2026-11-07', '2026-11-09', 17),
+  ('Mondial Relay', 'MR-2026-0018', 'livree', '2026-11-11', '2026-11-14', 18),
+  ('Colissimo', 'COL-2026-0019', 'annulee', '2026-11-16', '2026-11-18', 19),
+  ('Chronopost', 'CHR-2026-0020', 'livree', '2026-11-20', '2026-11-22', 20),
+  ('Colissimo', 'COL-2026-0021', 'expediee', '2026-11-25', '2026-11-27', 21),
+  ('Mondial Relay', 'MR-2026-0022', 'expediee', '2026-11-29', '2026-12-02', 22),
+  ('Chronopost', 'CHR-2026-0023', 'expediee', '2026-12-04', '2026-12-05', 23),
+  ('Colissimo', 'COL-2026-0024', 'preparee', '2026-12-11', NULL, 24),
+  ('Mondial Relay', 'MR-2026-0025', 'preparee', '2026-12-14', NULL, 25);
+
+-- ---------------------------------------------------------------------
+-- COMPTAGE FINAL (225 lignes au total)
+-- ---------------------------------------------------------------------
+SELECT 'categorie' AS table_name, COUNT(*) AS lignes FROM categorie
+UNION ALL SELECT 'fournisseur', COUNT(*) FROM fournisseur
+UNION ALL SELECT 'produit', COUNT(*) FROM produit
+UNION ALL SELECT 'client', COUNT(*) FROM client
+UNION ALL SELECT 'commande', COUNT(*) FROM commande
+UNION ALL SELECT 'ligne_commande', COUNT(*) FROM ligne_commande
+UNION ALL SELECT 'paiement', COUNT(*) FROM paiement
+UNION ALL SELECT 'livraison', COUNT(*) FROM livraison;
